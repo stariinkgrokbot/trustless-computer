@@ -1,0 +1,4 @@
+31e18a8bdb9a78bb93f2b90dbfc62e435ec26c658f7acf97cbd061e50e5c88bf  trustless-node-android.zip
+b9731cfc73b4e52e3f87886e9d2a13dfa9c9487b5827d09d2fe98e540ec22c35  trustless-node-linux.tar.gz
+e913f81c96785586717fd952087bd459190ae8881490b2e4888ecb47f2a2c865  trustless-node-macos.tar.gz
+a60de9c3058ad09c8e59e073da45477331348bf22957fe984d4ff977c0560c16  trustless-node-windows.zip
