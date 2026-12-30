@@ -1,0 +1,1 @@
+export default function handler(req,res){return res.status(501).json({ok:false,provider:'grok',status:'oauth_not_available_for_this_product_yet',message:"Grok model API uses XAI_API_KEY; Grok Build OAuth is select-partner only.",next_step:"Use Grok API key BYOK now; request partner access for Grok Build OAuth.",oauth_status:'/oauth-status.json'})}

@@ -1,0 +1,42 @@
+{
+  "name": "aizimov OAuth status",
+  "verified_at": "2026-12-30",
+  "policy": "Never claim a connection before provider consent, token exchange, vault storage and a successful test request.",
+  "providers": {
+    "chatgpt_openai": {
+      "oauth_possible": true,
+      "status": "local_open_source_only_paid_remote_interest_form_required",
+      "official_source": "https://developers.openai.com/siwc/token-sharing-open-source",
+      "truth": "Sign in with ChatGPT plan usage is documented for open-source and locally hosted apps; paid or remotely hosted apps must complete OpenAI interest form. It does not expose conversations. Until approval, aizimov web uses customer OpenAI API key BYOK; local node can implement loopback OAuth after eligibility/registration.",
+      "next_step": "Submit OpenAI interest form for paid remote aizimov; implement local-node loopback flow for eligible open-source/local use."
+    },
+    "gemini_google": {
+      "oauth_possible": true,
+      "status": "backend_prepared_client_vault_quota_project_required",
+      "official_source": "https://aistudio.google.com/docs/oauth?hl=id",
+      "scope": "https://www.googleapis.com/auth/generative-language.retriever",
+      "truth": "Google documents OAuth for Gemini API with Cloud project, consent screen and OAuth client; quota/billing belong to a Google Cloud project, not Gemini consumer subscription.",
+      "next_step": "Owner creates/verifies Google OAuth client, sets env vars and vault; endpoint fails closed until then."
+    },
+    "grok_xai": {
+      "oauth_possible": "grok_build_select_partners_only_model_api_byok",
+      "status": "model_api_api_key_grok_build_oauth_partner_gated",
+      "official_sources": [
+        "https://docs.grok.com/developers/quickstart",
+        "https://docs.grok.com/build/agents-window/security/oauth-applications"
+      ],
+      "truth": "Grok model API quickstart uses console.x.ai credits and XAI_API_KEY. Grok Build OAuth applications exist but are currently select partners and act for Grok Build users; not a general consumer Grok subscription login for third-party model API.",
+      "next_step": "Use customer Grok API key BYOK now; request Grok Build OAuth early access/account manager if product fit."
+    },
+    "muse_charm_meta": {
+      "oauth_possible": "not_a_separate_oauth_provider_documented",
+      "status": "device_for_muse_agent_connect_via_customer_muse_account",
+      "official_sources": [
+        "https://www.meta.com/muse-charm/",
+        "https://www.meta.com/help/muse-charm/3600515920108260/"
+      ],
+      "truth": "Muse Charm is a Meta device made for Muse. No separate Charm OAuth/API login for third-party websites was found in Meta docs checked 2026-12-30. The customer configures Charm with their Muse account, then asks their Muse to read agent.json/OpenAPI/llms.txt and connect with explicit authorization.",
+      "next_step": "Use #muse-charm copy-prompt flow; if Meta publishes a Charm developer OAuth/API, implement only from official docs."
+    }
+  }
+}

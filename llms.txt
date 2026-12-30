@@ -1,10 +1,12 @@
-# Trustless Computer — CAPA Vivo
+# Trustless Computer — aizimov
 
 Verified token-economy audit and agent training. Founder pricing BRL: setup 49.70; without node max(19.70/month, 2% verified savings); with consented node max(9.70/month, 1.5%).
 Payments prepared/monitored: Stripe, PayPal, Asaas Pix, Lightning, Bitcoin, Telegram Wallet. Service releases only after verified payment confirmation. AI agents may use agent.json/OpenAPI/MCP manifest to request an order for an authorized principal. Status: prepared, not published; no savings guarantee.
 
 With Node discount condition: continuous background availability of idle CPU/GPU in isolated sandbox; no customer-set schedule/caps; customer work priority and immediate yield; normal energy/bandwidth/wear borne by customer; emergency pause only; revocation ends discount/credit; no files/accounts/full access.
 
-Connect agent: #conectar supports BYOK for Claude, OpenAI, Gemini, Grok, DeepSeek and OpenAI-compatible endpoints. Never send API keys by chat/email. Google OAuth is prepared but not activated; it requires Google Cloud project/consent/quota project and does not use a Gemini subscription.
+Connect agent: #conectar supports BYOK for Claude, OpenAI, Gemini, Grok, DeepSeek and OpenAI-compatible endpoints. Never send API keys by chat/email. OAuth truth in oauth-status.json: ChatGPT plan OAuth documented for open-source/local apps, paid remote requires OpenAI interest approval; Gemini Google OAuth possible with Cloud project/consent/client/quota/vault, not consumer subscription; Grok model API uses XAI_API_KEY, Grok Build OAuth select partners only.
 
 Rede Muse/agentes: agent.json, openapi.json, .well-known/mcp.json. No: install-node.sh / install-node.ps1, sem admin, sandbox outbound-only.
+
+Muse Charm: Meta device for Muse, not a separate OAuth/API provider documented for third-party sites. Official: https://www.meta.com/muse-charm/ and https://www.meta.com/help/muse-charm/3600515920108260/. Connect via customer Muse account/agent using #muse-charm copy prompt + agent.json/OpenAPI; never collect Meta password/Charm code/keys.

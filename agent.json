@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "name": "Trustless Computer — CAPA Vivo",
+  "name": "Trustless Computer — aizimov",
   "description": "Verified token-economy audit, agent training and living cache service. AI agents may discover and request an order for an authorized human/company principal.",
   "status": "prepared_not_published",
   "languages": [
@@ -92,7 +92,35 @@
       "fails_closed_without": "client credentials + vault adapter",
       "does_not_use": "Gemini consumer subscription"
     },
-    "limits": "Chat subscriptions are separate from API billing/quota for Claude, ChatGPT/OpenAI, Gemini and Grok; provider console, credits, rate limits and revocation control access."
+    "limits": "Chat subscriptions are separate from API billing/quota for Claude, ChatGPT/OpenAI, Gemini and Grok; provider console, credits, rate limits and revocation control access.",
+    "oauth": {
+      "chatgpt_openai": {
+        "oauth_possible": true,
+        "status": "local_open_source_only_paid_remote_interest_form_required",
+        "official_source": "https://developers.openai.com/siwc/token-sharing-open-source",
+        "truth": "Sign in with ChatGPT plan usage is documented for open-source and locally hosted apps; paid or remotely hosted apps must complete OpenAI interest form. It does not expose conversations. Until approval, aizimov web uses customer OpenAI API key BYOK; local node can implement loopback OAuth after eligibility/registration.",
+        "next_step": "Submit OpenAI interest form for paid remote aizimov; implement local-node loopback flow for eligible open-source/local use."
+      },
+      "gemini_google": {
+        "oauth_possible": true,
+        "status": "backend_prepared_client_vault_quota_project_required",
+        "official_source": "https://aistudio.google.com/docs/oauth?hl=id",
+        "scope": "https://www.googleapis.com/auth/generative-language.retriever",
+        "truth": "Google documents OAuth for Gemini API with Cloud project, consent screen and OAuth client; quota/billing belong to a Google Cloud project, not Gemini consumer subscription.",
+        "next_step": "Owner creates/verifies Google OAuth client, sets env vars and vault; endpoint fails closed until then."
+      },
+      "grok_xai": {
+        "oauth_possible": "grok_build_select_partners_only_model_api_byok",
+        "status": "model_api_api_key_grok_build_oauth_partner_gated",
+        "official_sources": [
+          "https://docs.grok.com/developers/quickstart",
+          "https://docs.grok.com/build/agents-window/security/oauth-applications"
+        ],
+        "truth": "Grok model API quickstart uses console.x.ai credits and XAI_API_KEY. Grok Build OAuth applications exist but are currently select partners and act for Grok Build users; not a general consumer Grok subscription login for third-party model API.",
+        "next_step": "Use customer Grok API key BYOK now; request Grok Build OAuth early access/account manager if product fit."
+      }
+    },
+    "oauth_status": "oauth-status.json"
   },
   "muse_network": {
     "discovery": [
@@ -132,5 +160,14 @@
   "paypal": {
     "status": "bank_inter_confirmed_link_creation_requires_account_browser",
     "link": null
+  },
+  "muse_charm": {
+    "product": "Meta Muse Charm device for the Muse personal agent",
+    "separate_oauth_provider": false,
+    "truth": "Official Meta docs describe Charm as a device/home for Muse, not a separate API/OAuth provider for third-party sites. Connect through the customer Muse account/agent after official Charm setup; never collect Meta password, Charm code or keys on this site.",
+    "official_product": "https://www.meta.com/muse-charm/",
+    "official_help": "https://www.meta.com/help/muse-charm/3600515920108260/",
+    "connect_flow": "#muse-charm copy prompt -> customer Muse (Charm/app/web) reads agent.json/OpenAPI/llms.txt -> explicit principal authorization -> verified payment before release",
+    "status": "device_setup_official_muse_account_catalog_connect_no_fake_charm_oauth"
   }
 }
