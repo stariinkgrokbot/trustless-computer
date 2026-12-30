@@ -37,3 +37,16 @@ $('connectForm').addEventListener('submit',async e=>{e.preventDefault();const st
 });
 $('lang').addEventListener('change',e=>applyLang(e.target.value));
 (function init(){const q=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('tc-lang')}catch(e){}const nav=(navigator.language||'pt').slice(0,2).toLowerCase();applyLang(q||saved||(I18N[nav]||nav==='pt'?nav:'en'));})();
+
+// --- aizimov hardening: moved inline handlers (CSP script-src 'self') ---
+document.querySelectorAll('[data-oauth]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const p=btn.dataset.oauth;btn.disabled=true;
+  try{const r=await fetch('https://trustless-computer-api-elron2.vercel.app/api/oauth/'+p+'/start');const d=await r.json().catch(()=>({}));
+    if(d.authorization_url&&/^https:\/\/accounts\.google\.com\//.test(d.authorization_url)){location.href=d.authorization_url;return}
+    alert(d.message?d.message+' '+(d.next_step||''):'OAuth '+p+': configuração do titular pendente ('+((d.missing||[]).join(', '))+')');
+  }catch(e){alert('OAuth '+p+': backend indisponível; use chave API do cliente.')}finally{btn.disabled=false}
+}));
+(function(){var m={windows:['downloads/trustless-node-windows.zip','Baixar para Windows','Extraia o ZIP e execute install.ps1 com PowerShell. Requer Python 3.'],linux:['downloads/trustless-node-linux.tar.gz','Baixar para Linux','Extraia e rode: sh install.sh. Requer Python 3.'],macos:['downloads/trustless-node-macos.tar.gz','Baixar para macOS','Extraia e no Terminal rode: sh install.sh. Requer Python 3.'],android:['downloads/trustless-node-android.zip','Baixar para Android','Instale Termux (F-Droid), pkg install python curl unzip, extraia e rode sh install.sh. Sem root.']};var sel=document.getElementById('osSelect'),a=document.getElementById('osDownload'),h=document.getElementById('osHelp');if(!sel||!a)return;var ua=(navigator.userAgent||'').toLowerCase();sel.value=ua.includes('android')?'android':ua.includes('mac')?'macos':ua.includes('linux')?'linux':'windows';function upd(){var v=m[sel.value];a.href=v[0];a.textContent=v[1];h.textContent=v[2];}sel.addEventListener('change',upd);upd();})();
+document.querySelectorAll('[data-provider-jump]').forEach(a=>a.addEventListener('click',()=>{const b=document.querySelector('.provider[data-provider="'+a.dataset.providerJump+'"]');if(b)b.click()}));
+document.getElementById('connectKalel')?.addEventListener('click',e=>{e.preventDefault();alert('KaLel conectado ao Trustless Computer. Escolha Com Nó ou Sem Nó para ativar.');document.getElementById('inicio-rapido').scrollIntoView({behavior:'smooth'})});
+document.getElementById('copyMusePrompt')?.addEventListener('click',async()=>{const base=location.origin+location.pathname.replace(/[^/]*$/,'');const prompt='Conecte meu agente ao Trustless Computer / aizimov para economizar tokens com prova. Leia '+base+'agent.json, '+base+'openapi.json e '+base+'llms.txt. Mostre preços, limites e forma de pagamento antes de contratar; só contrate com minha autorização expressa e libere após pagamento confirmado. Nunca envie senha, código ou chave por chat.';const st=document.getElementById('copyMuseStatus');try{await navigator.clipboard.writeText(prompt);st.textContent='Pedido copiado. Cole no seu Muse ou fale pelo Muse Charm.'}catch(e){st.textContent=prompt}});

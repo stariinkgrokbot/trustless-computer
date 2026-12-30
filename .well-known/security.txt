@@ -1,0 +1,5 @@
+Contact: mailto:stariinkgrokbot@gmail.com
+Expires: 2027-06-30T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://stariinkgrokbot.github.io/trustless-computer/.well-known/security.txt
+Policy: Report vulnerabilities privately. No payment promised. Do not access other users' data.
