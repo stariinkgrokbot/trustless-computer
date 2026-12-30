@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trustless Computer Agent API",
+    "version": "0.1.0",
+    "description": "Prepared, not published. No charge is created by this static specification."
+  },
+  "paths": {
+    "/agent.json": {
+      "get": {
+        "summary": "Discover service, founder pricing and payment status",
+        "responses": {
+          "200": {
+            "description": "Catalog"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "summary": "Request an order (to be enabled at launch)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "principal_name",
+                  "contact",
+                  "plan",
+                  "payment_method"
+                ],
+                "properties": {
+                  "principal_name": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "enum": [
+                      "without_node",
+                      "with_node"
+                    ]
+                  },
+                  "payment_method": {
+                    "enum": [
+                      "stripe",
+                      "paypal",
+                      "asaas_pix",
+                      "lightning",
+                      "bitcoin",
+                      "telegram_wallet"
+                    ]
+                  },
+                  "agent_name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Order request accepted for verified payment instructions"
+          }
+        }
+      }
+    },
+    "/api/connect-agent": {
+      "post": {
+        "summary": "Test and vault a BYOK provider key (launch backend; not live in static demo)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "provider",
+                  "api_key"
+                ],
+                "properties": {
+                  "provider": {
+                    "enum": [
+                      "claude",
+                      "openai",
+                      "gemini",
+                      "grok",
+                      "deepseek",
+                      "custom"
+                    ]
+                  },
+                  "api_key": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  },
+                  "custom_base_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Connected; key stored only in vault, never returned"
+          },
+          "401": {
+            "description": "Invalid/restricted key"
+          },
+          "429": {
+            "description": "Rate limited or no quota"
+          },
+          "503": {
+            "description": "Backend/vault not published"
+          }
+        }
+      }
+    },
+    "/api/connect/google": {
+      "get": {
+        "summary": "Start Google OAuth PKCE flow when OAuth client/vault are published",
+        "responses": {
+          "302": {
+            "description": "Redirect to Google consent"
+          },
+          "503": {
+            "description": "OAuth not activated"
+          }
+        }
+      }
+    }
+  }
+}

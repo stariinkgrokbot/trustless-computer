@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Substituir __DOMAIN__ pelo domínio real aprovado antes de publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://__DOMAIN__/?lang=pt</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://__DOMAIN__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://__DOMAIN__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://__DOMAIN__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://__DOMAIN__/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://__DOMAIN__/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://__DOMAIN__/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://__DOMAIN__/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://__DOMAIN__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://__DOMAIN__/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://__DOMAIN__/?lang=en"/>
+  </url>
+</urlset>

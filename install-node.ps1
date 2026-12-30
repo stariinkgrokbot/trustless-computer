@@ -1,0 +1,1 @@
+$ErrorActionPreference="Stop";$Dir="$env:LOCALAPPDATA\TrustlessNode";New-Item -ItemType Directory -Force $Dir|Out-Null;Copy-Item trustless_node.py $Dir;python "$Dir\trustless_node.py" --self-test;Write-Host "Trustless Node instalado sem admin em $Dir"

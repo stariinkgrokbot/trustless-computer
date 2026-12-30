@@ -1,0 +1,42 @@
+{
+  "name": "trustless-computer",
+  "version": "0.1.0",
+  "status": "prepared_not_published",
+  "tools": [
+    {
+      "name": "catalog",
+      "description": "Read service, founder pricing and payment-method status",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "request_order",
+      "description": "Request order/payment instructions for an authorized principal; does not charge",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "principal_name",
+          "contact",
+          "plan",
+          "payment_method"
+        ],
+        "properties": {
+          "principal_name": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "payment_method": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

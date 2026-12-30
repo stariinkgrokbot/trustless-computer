@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "name": "Trustless Computer — CAPA Vivo",
+  "description": "Verified token-economy audit, agent training and living cache service. AI agents may discover and request an order for an authorized human/company principal.",
+  "status": "prepared_not_published",
+  "languages": [
+    "pt-BR",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "zh",
+    "ar",
+    "hi"
+  ],
+  "pricing_brl": {
+    "setup": 49.7,
+    "without_node_monthly_min": 19.7,
+    "without_node_verified_savings_percent": 2,
+    "with_node_monthly_min": 9.7,
+    "with_node_verified_savings_percent": 1.5,
+    "node_compute_offset_max_percent_of_fee": 50
+  },
+  "payment_methods": [
+    {
+      "id": "stripe",
+      "status": "live_account_verified_product_link_pending"
+    },
+    {
+      "id": "paypal",
+      "status": "bank_confirmed_link_pending"
+    },
+    {
+      "id": "asaas_pix",
+      "status": "account_approved_pix_key_pending_owner",
+      "minimum_brl": 5,
+      "fee_brl": 0.99
+    },
+    {
+      "id": "lightning",
+      "status": "enabled_authorized_address_invoice_per_order_proof_required",
+      "receiving_address": "manicbomb30@walletofsatoshi.com",
+      "provider": "Wallet of Satoshi (custodial/transitory; do not keep large balance)",
+      "source": "Elron supplied and authorized use on 2026-12-20; LNURL payRequest tested 2026-12-20 min 1 sat max 100000000 sats",
+      "justification": "Generate invoice per order_id with exact amount; release only after payer preimage proof sha256(preimage)==payment_hash or wallet settlement confirmation. No public LUD-21 verify assumed."
+    },
+    {
+      "id": "bitcoin",
+      "status": "enabled_authorized_fixed_address_exact_unique_amount_mempool_2conf",
+      "release_confirmations": 2,
+      "receiving_address": "bc1qqdmhv09xmaut86jku9agerqsklve86l52jr5pz",
+      "address_type": "bech32 P2WPKH bc1q, checksum revalidated 2026-12-30; possession not proven by signature",
+      "source": "Elron supplied on 2026-12-20 for larger values and authorized use",
+      "justification": "Order first: exact unique sat amount + txid from payer; mempool identifies pending only; release after >=2 confirmations and full amount to this address. Fixed-address reuse: attribution depends on unique amount/txid, privacy limited."
+    },
+    {
+      "id": "telegram_wallet",
+      "status": "receipt_identification_and_manual_reconciliation"
+    }
+  ],
+  "agent_access": {
+    "discovery": "agent.json",
+    "openapi": "openapi.json",
+    "mcp_manifest": ".well-known/mcp.json",
+    "llms": "llms.txt",
+    "purchase_policy": "Order request only until published checkout/webhook is live; payment releases service only after verified confirmation; agent must act for an authorized principal."
+  },
+  "service": {
+    "obligation": "means_not_result",
+    "savings_guaranteed": false,
+    "node": "optional With Node discount requires continuous background availability of idle CPU/GPU in an isolated sandbox, with no customer-set schedule or usage caps; customer work has full priority and the node yields immediately; emergency pause only for security/legal/imminent harm; revocation ends discount/credit; no files/accounts/full machine access; never customer AI quota/key/account"
+  },
+  "connect_agent": {
+    "status": "prepared_not_published_backend_vault_required",
+    "one_click_ui": "#conectar",
+    "providers": [
+      "claude",
+      "openai",
+      "gemini",
+      "grok",
+      "deepseek",
+      "custom_openai_compatible"
+    ],
+    "auth": "BYOK restricted API key pasted once into HTTPS backend form; never chat/email/browser storage/GitHub",
+    "google_oauth": {
+      "possible": true,
+      "status": "backend_implemented_setup_required",
+      "backend": "oauth_google_backend.py",
+      "pkce": "S256",
+      "state_ttl_seconds": 600,
+      "fails_closed_without": "client credentials + vault adapter",
+      "does_not_use": "Gemini consumer subscription"
+    },
+    "limits": "Chat subscriptions are separate from API billing/quota for Claude, ChatGPT/OpenAI, Gemini and Grok; provider console, credits, rate limits and revocation control access."
+  },
+  "muse_network": {
+    "discovery": [
+      "agent.json",
+      "openapi.json",
+      "llms.txt",
+      ".well-known/mcp.json"
+    ],
+    "one_click": "#rede-muse",
+    "policy": "authorized principal; payment confirmation before release"
+  },
+  "node_installer": {
+    "linux_macos": "install-node.sh",
+    "windows": "install-node.ps1",
+    "agent": "trustless_node.py",
+    "admin_required": false,
+    "outbound_only": true,
+    "allowlist_only": true,
+    "remote_pairing": "requires published HTTPS backend and one-time pairing code"
+  },
+  "stripe_founder_links": {
+    "sem-no": {
+      "product": "prod_VuG3uu48JT9N4S",
+      "setup_price": "price_1UsRXrCrBH7uXgTe7WDVSGsU",
+      "monthly_price": "price_1UsRXsCrBH7uXgTelPAim8AR",
+      "payment_link_id": "plink_1UsRXwCrBH7uXgTeQ2ZChjD4",
+      "url": "https://buy.stripe.com/9B64gy33CdVScoB5qR0x20l"
+    },
+    "com-no": {
+      "product": "prod_VuG4xgJL9Ca616",
+      "setup_price": "price_1UsRXyCrBH7uXgTeZ7EXmTC4",
+      "monthly_price": "price_1UsRY0CrBH7uXgTep32Al23B",
+      "payment_link_id": "plink_1UsRY1CrBH7uXgTesxggnn5C",
+      "url": "https://buy.stripe.com/fZu4gydIgg40coBcTj0x20m"
+    }
+  },
+  "paypal": {
+    "status": "bank_inter_confirmed_link_creation_requires_account_browser",
+    "link": null
+  }
+}
